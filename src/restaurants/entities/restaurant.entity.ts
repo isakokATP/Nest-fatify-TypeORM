@@ -2,20 +2,29 @@ import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateCol
 
 @Entity('restaurants')
 export class Restaurant {
-    @PrimaryGeneratedColumn('uuid')
-    id: string;
+    @PrimaryGeneratedColumn()
+    id: number;
 
     @Column({ type: 'varchar', length: 100 })
     name: string;
 
     @Column({ type: 'varchar', length: 100 })
-    cuisine: string; //ปรเภทอาหาร
+    cuisine: string;
 
-    @Column({ type: 'text', length: 255 })
+    @Column({ type: 'varchar', length: 255 })
     address: string;
+    
+    @Column({ type: 'enum', enum: ['google', 'text'], nullable: true })
+    navigationType?: 'google' | 'text';
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    googleMapsUrl?: string;
+
+    @Column({ type: 'text', nullable: true })
+    directionsText?: string;
 
     @Column({ type: 'decimal', precision: 2, scale: 1, default: 0.0 })
-    rating: number; //คะแนนรีวิว
+    rating: number;
 
     @CreateDateColumn()
     createdAt: Date;
