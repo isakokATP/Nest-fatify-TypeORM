@@ -6,10 +6,10 @@ import { User } from './entities/user.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([User]), // เปิดให้โมดูลนี้เข้าถึงตาราง User ในฐานข้อมูลได้
+    TypeOrmModule.forFeature([User]),
   ],
   controllers: [UsersController],
   providers: [UsersService],
-  exports: [UsersService], // Export เผื่อโมดูลอื่นเรียกใช้
+  exports: [UsersService],
 })
 export class UsersModule {}

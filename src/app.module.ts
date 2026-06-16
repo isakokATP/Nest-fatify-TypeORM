@@ -1,13 +1,10 @@
 import { Module } from '@nestjs/common';
-// import { AppController } from './app.controller';
-// import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
-
+import { RestaurantsModule } from './restaurants/restaurants.module';
 
 @Module({
   imports: [
-    // สำหรับการตั้งค่าเพื่อเชื่อมต่อกับ postgreSQL
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
@@ -19,6 +16,7 @@ import { UsersModule } from './users/users.module';
       synchronize: true,
     }),
     UsersModule,
+    RestaurantsModule,
   ],
 })
 export class AppModule {}
