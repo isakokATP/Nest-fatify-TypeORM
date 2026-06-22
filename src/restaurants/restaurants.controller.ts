@@ -1,49 +1,70 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseIntPipe,
+  Inject,
+  forwardRef,
+} from '@nestjs/common';
 import { RestaurantsService } from './restaurants.service';
 import { CreateRestaurantDto } from './dto/create-restaurant.dto';
 import { UpdateRestaurantDto } from './dto/update-restaurant.dto';
-import { CreateReviewDto } from './dto/create-review.dto';
-import { ReviewsService } from './reviews.service';
+import { CreateReviewDto } from '../reviews/dto/create-review.dto';
+import { ReviewsService } from '../reviews/reviews.service';
 
 @Controller('restaurants') // http://localhost:3000/restaurants
 export class RestaurantsController {
-    constructor(
-        private readonly restaurantsService: RestaurantsService,
-        private readonly reviewsService: ReviewsService,
-    ) {}
+  constructor(
+    private readonly restaurantsService: RestaurantsService,
 
-    @Post()
-    async create(@Body() createRestaurantDto: CreateRestaurantDto) {
-        return await this.restaurantsService.create(createRestaurantDto);
-    }
+    @Inject(forwardRef(() => ReviewsService))
+    private readonly reviewsService: ReviewsService,
+  ) {}
 
-    @Get()
-    async findAll() {
-        return await this.restaurantsService.findAll();
-    }
+  @Post()
+  async create(@Body() createRestaurantDto: CreateRestaurantDto) {
+    return await this.restaurantsService.create(createRestaurantDto);
+  }
 
-    @Get(':id')
-    async findOne(@Param('id', ParseIntPipe) id: number) {
-        return await this.restaurantsService.findOne(id);
-    }
+  @Get()
+  async findAll() {
+    return await this.restaurantsService.findAll();
+  }
 
-    @Patch(':id')
-    async update(@Param('id', ParseIntPipe) id: number, @Body() updateRestaurantDto: UpdateRestaurantDto) {
-        return await this.restaurantsService.update(id, updateRestaurantDto);
-    }
+  @Get(':id')
+  async findOne(@Param('id', ParseIntPipe) id: number) {
+    return await this.restaurantsService.findOne(id);
+  }
 
-    @Delete(':id')
-    async remove(@Param('id', ParseIntPipe) id: number) {
-        return await this.restaurantsService.delete(id);
-    }
+  @Patch(':id')
+  async update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateRestaurantDto: UpdateRestaurantDto,
+  ) {
+    return await this.restaurantsService.update(id, updateRestaurantDto);
+  }
 
-    @Post(':id/reviews')
-    async createReview(@Param('id', ParseIntPipe) id: number, @Body() createReviewDto: CreateReviewDto) {
-        return await this.reviewsService.create(id, createReviewDto);
-    }
+  @Delete(':id')
+  async remove(@Param('id', ParseIntPipe) id: number) {
+    return await this.restaurantsService.delete(id);
+  }
 
-    @Get(':id/reviews')
-    async getReviews(@Param('id', ParseIntPipe) id: number) {
-        return await this.reviewsService.findByRestaurant(id);
-    }
+  @Post(':id/reviews')
+  async createReview(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() createReviewDto: CreateReviewDto,
+  ) {
+    // ensure restaurantId is set on the DTO and delegate to ReviewsService
+    createReviewDto.restaurantId = id;
+    return await this.reviewsService.create(createReviewDto);
+  }
+
+  @Get(':id/reviews')
+  async getReviews(@Param('id', ParseIntPipe) id: number) {
+    return await this.reviewsService.findByRestaurant(id);
+  }
 }

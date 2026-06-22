@@ -1,4 +1,5 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
+import { Review } from '../../reviews/entities/review.entity';
 
 @Entity('restaurants')
 export class Restaurant {
@@ -31,4 +32,7 @@ export class Restaurant {
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+    @OneToMany(() => Review, (review) => review.restaurant)
+    reviews?: Review[];
 }

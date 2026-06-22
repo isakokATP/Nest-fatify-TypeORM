@@ -1,20 +1,17 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RestaurantsService } from './restaurants.service';
 import { RestaurantsController } from './restaurants.controller';
 import { Restaurant } from './entities/restaurant.entity';
-import { Review } from './entities/review.entity';
-import { ReviewsService } from './reviews.service';
-import { UsersModule } from '../users/users.module';
+import { ReviewsModule } from '../reviews/reviews.module';
 
 @Module({
-    imports: [
-        TypeOrmModule.forFeature([Restaurant, Review]),
-        UsersModule,
-    ],
-    controllers: [RestaurantsController],
-    providers: [RestaurantsService, ReviewsService],
-    exports: [RestaurantsService, ReviewsService],
+  imports: [
+    TypeOrmModule.forFeature([Restaurant]),
+    forwardRef(() => ReviewsModule),
+  ],
+  controllers: [RestaurantsController],
+  providers: [RestaurantsService],
+  exports: [RestaurantsService], 
 })
-
 export class RestaurantsModule {}
