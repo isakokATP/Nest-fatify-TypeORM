@@ -61,4 +61,8 @@ export class RestaurantsService {
         await this.restaurantRepository.remove(restaurant);
         return { message: 'Restaurant removed successfully' };
     }
+
+    async updateRating(id: number, newRating: number): Promise<void> {
+        await this.restaurantRepository.update(id, { rating: newRating });
+    }
 }
