@@ -9,6 +9,7 @@ import {
   ParseIntPipe,
   Inject,
   forwardRef,
+  Query,
 } from '@nestjs/common';
 import { RestaurantsService } from './restaurants.service';
 import { CreateRestaurantDto } from './dto/create-restaurant.dto';
@@ -30,10 +31,10 @@ export class RestaurantsController {
     return await this.restaurantsService.create(createRestaurantDto);
   }
 
-  @Get()
-  async findAll() {
-    return await this.restaurantsService.findAll();
-  }
+  // @Get()
+  // async findAll() {
+  //   return await this.restaurantsService.findAll();
+  // }
 
   @Get(':id')
   async findOne(@Param('id', ParseIntPipe) id: number) {
@@ -63,8 +64,25 @@ export class RestaurantsController {
     return await this.reviewsService.create(createReviewDto);
   }
 
+  // @Get(':id/reviews')
+  // async getReviews(@Param('id', ParseIntPipe) id: number) {
+  //   return await this.reviewsService.findByRestaurant(id);
+  // }
+
+  @Get()
+  findAll(
+    @Query('page') page: string = '1',
+    @Query('limit') limit: string = '10',
+  ) {
+    return this.restaurantsService.findAll(+page, +limit);
+  }
+
   @Get(':id/reviews')
-  async getReviews(@Param('id', ParseIntPipe) id: number) {
-    return await this.reviewsService.findByRestaurant(id);
+  async getReviews(
+    @Param('id', ParseIntPipe) id: number,
+    @Query('page') page: string = '1',
+    @Query('limit') limit: string = '10'
+  ) {
+    return await this.reviewsService.findByRestaurant(id, +page, +limit);
   }
 }

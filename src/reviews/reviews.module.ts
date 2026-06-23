@@ -8,11 +8,11 @@ import { RestaurantsModule } from '../restaurants/restaurants.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Review, User]), 
+    TypeOrmModule.forFeature([Review, User]),
     forwardRef(() => RestaurantsModule),
   ],
   controllers: [ReviewsController],
   providers: [ReviewsService],
-  exports: [ReviewsService]
+  exports: [ReviewsService],
 })
 export class ReviewsModule {}
