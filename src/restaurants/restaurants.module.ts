@@ -12,6 +12,6 @@ import { ReviewsModule } from '../reviews/reviews.module';
   ],
   controllers: [RestaurantsController],
   providers: [RestaurantsService],
-  exports: [RestaurantsService], 
+  exports: [RestaurantsService],
 })
 export class RestaurantsModule {}
