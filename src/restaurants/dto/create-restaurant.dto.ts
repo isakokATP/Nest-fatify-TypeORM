@@ -1,42 +1,64 @@
-import { IsString, IsNotEmpty, IsOptional, IsNumber, Min, Max, IsIn, IsUrl, ValidateIf, Validate } from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, IsNumber, IsBoolean, Min, Max, IsIn, IsUrl, ValidateIf, Validate } from 'class-validator';
 import { NavigationProvided } from '../../common/validators/navigation-provided.validator';
 
 export class CreateRestaurantDto {
+    @IsNotEmpty({ message: 'ต้องระบุชื่อร้านอาหาร' })
     @IsString()
-    @IsNotEmpty({ message: 'กรอกชื่อร้านอาหาร' })
     name: string;
 
-    @IsString()
-    @IsNotEmpty({ message: 'กรอกประเภทอาหาร' })
-    cuisine: string;
-
-    @IsString()
     @IsOptional()
+    @IsString()
+    category?: string;
+
+    @IsOptional()
+    @IsNumber()
+    averagePrice?: number;
+
+    @IsOptional()
+    @IsNumber()
+    capacity?: number;
+
+    @IsOptional()
+    @IsBoolean()
+    isBreakfast?: boolean;
+
+    @IsOptional()
+    @IsBoolean()
+    isLunch?: boolean;
+
+    @IsOptional()
+    @IsBoolean()
+    isDinner?: boolean;
+
+    @IsOptional()
+    @IsBoolean()
+    isQuickMeal?: boolean;
+
+    @IsOptional()
+    @IsNumber()
+    latitude?: number;
+
+    @IsOptional()
+    @IsNumber()
+    longitude?: number;
+
+    @IsOptional()
+    @IsString()
     address?: string;
 
     @IsOptional()
-    @IsIn(['google', 'text'])
-    @Validate(NavigationProvided)
-    navigationType?: 'google' | 'text';
+    @IsString()
+    imageUrl?: string;
 
-    @ValidateIf(o => o.navigationType === 'google')
-    @IsUrl({}, { message: 'googleMapsUrl must be a valid URL' })
-    @IsNotEmpty()
+    @IsOptional()
+    @IsString()
     googleMapsUrl?: string;
 
-    @ValidateIf(o => o.navigationType === 'text')
+    @IsOptional()
     @IsString()
-    @IsNotEmpty()
     directionsText?: string;
 
+    @IsOptional()
     @IsString()
-    @IsOptional()
-    guide?: string;
-
-    @IsNumber()
-    @Min(0)
-    @Max(5)
-    @IsOptional()
-    rating?: number;
-    
+    navigationType?: string;
 }
