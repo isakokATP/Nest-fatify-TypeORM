@@ -1,4 +1,5 @@
-import { IsString, IsEmail, IsNotEmpty, IsOptional, IsBoolean } from 'class-validator';
+import { IsString, IsEmail, IsNotEmpty, IsOptional, IsBoolean, IsEnum } from 'class-validator';
+import { UserRole } from '../entities/user.entity';
 
 export class CreateUserDto {
   @IsString()
@@ -9,9 +10,9 @@ export class CreateUserDto {
   @IsNotEmpty({ message: 'กรุณากรอก Email' })
   email: string;
 
-  @IsString()
   @IsOptional()
-  role?: string;
+  @IsEnum(UserRole, { message: 'สิทธิ์ผู้ใช้งานต้องเป็น user, admin หรือ owner เท่านั้น' })
+  role?: UserRole;
 
   @IsBoolean()
   @IsOptional()

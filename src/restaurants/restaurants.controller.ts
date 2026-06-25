@@ -69,12 +69,33 @@ export class RestaurantsController {
   //   return await this.reviewsService.findByRestaurant(id);
   // }
 
-  @Get()
+@Get()
   findAll(
     @Query('page') page: string = '1',
     @Query('limit') limit: string = '10',
+    @Query('search') search?: string,
+    @Query('category') category?: string,
+    @Query('minPrice') minPrice?: string,
+    @Query('maxPrice') maxPrice?: string,
+    @Query('capacity') capacity?: string,
+    @Query('meal') meal?: string,
+    @Query('isQuickMeal') isQuickMeal?: string,
   ) {
-    return this.restaurantsService.findAll(+page, +limit);
+    let isQuickMealBool: boolean | undefined = undefined;
+    if (isQuickMeal === 'true') isQuickMealBool = true;
+    if (isQuickMeal === 'false') isQuickMealBool = false;
+
+    return this.restaurantsService.findAll(
+      +page,
+      +limit,
+      search,
+      category,
+      minPrice ? +minPrice : undefined,
+      maxPrice ? +maxPrice : undefined,
+      capacity ? +capacity : undefined,
+      meal,
+      isQuickMealBool
+    );
   }
 
   @Get(':id/reviews')
